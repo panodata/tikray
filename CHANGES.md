@@ -1,6 +1,9 @@
 # Changelog
 
 ## Unreleased
+- Security: Migrated from `orjson` to `meteorjson` to address CVE-2026-111182,
+  CVE-2026-111186, CVE-2026-111189, and CVE-2026-120506.
+- Dropped support for Python 3.9.
 
 ## 2026/11/04 v0.3.3
 - Verified support for Python 3.15

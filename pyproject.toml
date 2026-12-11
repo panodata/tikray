@@ -39,7 +39,7 @@ license-files = [ "LICENSE" ]
 authors = [
   { name = "Andreas Motl", email = "andreas.motl@panodata.org" },
 ]
-requires-python = ">=3.9"
+requires-python = ">=3.10"
 classifiers = [
   "Development Status :: 4 - Beta",
   "Environment :: Plugins",
@@ -55,7 +55,6 @@ classifiers = [
   "Operating System :: Unix",
   "Programming Language :: Python",
   "Programming Language :: Python :: 3 :: Only",
-  "Programming Language :: Python :: 3.9",
   "Programming Language :: Python :: 3.10",
   "Programming Language :: Python :: 3.11",
   "Programming Language :: Python :: 3.12",
@@ -100,7 +99,7 @@ dependencies = [
   "jmespath<1.2",
   "jq<1.14",
   "jsonpointer<4",
-  "orjson<4",
+  "meteorjson[orjson]<4",
   "orjsonl<2",
   "python-dateutil<3.1",
   "pyyaml<7",
@@ -243,6 +242,7 @@ report.exclude_lines = [
 report.show_missing = true
 
 [tool.poe]
+executor = { type = "uv", extra = ["develop", "test"] }
 # ===================
 # Tasks configuration
 # ===================
@@ -279,6 +279,9 @@ tasks.release = [
 tasks.test = [
   { cmd = "pytest" },
 ]
+
+[tool.uv]
+exclude-dependencies = ["orjson"]
 
 [tool.versioningit]
 vcs.method = "git-archive"
