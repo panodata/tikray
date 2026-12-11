@@ -2,7 +2,7 @@ import sys
 import typing as t
 from pathlib import Path
 
-import orjson
+import meteorjson as orjson
 import orjsonl
 
 
